@@ -41,6 +41,9 @@ O UniCIVE (Centro Universitário Cidade Verde) forma pessoas, não apenas profis
 - Formulários: `TextField`, `Select` e `Checkbox` com rótulo sempre visível, erro em texto e ícone e `Button type="submit"` em `primary` no fim.
 - Painéis: `AppHeader` no topo (ou, em apps com várias áreas, `Sidebar` à esquerda com `Topbar` por cima do conteúdo), `Tabs` para visões, `Card` com `value` para indicadores e `DataTable` para listas, com `Badge size="sm"` para situação e nível.
 - Retorno: `Alert` para resultado de ações; erros de campo ficam no próprio campo.
+- Página inicial de portal: `Hero` (um só bloco colorido, frase curta), `SectionHeader` com contador e `SearchTrigger` na ação, `Card` para sistemas internos e `Chip` para links externos. Busca por `CommandPalette` aberta com `/` ou `Ctrl`/`Cmd` + `K`.
+- Menu lateral completo: `Sidebar` com `collapseButton="header"`, `account` (foto, nome, papel) e `accountItems` (Sair com `tone: 'danger'`); a `Topbar` fica dispensada quando o menu concentra a pessoa, o tema e a saída.
+- Confirmações e formulários curtos: `Modal` (`role="alertdialog"` e botão `danger` em ações destrutivas). Nunca dentro do `Sidebar`; use um portal no `document.body`.
 
 ## Formas, espaço e layout
 
@@ -53,11 +56,11 @@ O UniCIVE (Centro Universitário Cidade Verde) forma pessoas, não apenas profis
 
 ## Iconografia
 
-O manual não define uma família de ícones, então o sistema traz o próprio conjunto em `Icon` (32 ícones de traço na grade de 16px, traço de 1.8px, pontas arredondadas, cor `currentColor`). Use `UniCIVE.Icon` ou os nomes em `iconStart` e `iconEnd`. Estados usam formatos distintos: círculo com visto (sucesso), círculo com X (erro), triângulo (atenção) e círculo com i (informação). Ícone novo segue o mesmo traço; nunca misture com ícones preenchidos nem use emoji.
+O manual não define uma família de ícones, então o sistema traz o próprio conjunto em `Icon` (34 ícones de traço na grade de 16px, traço de 1.8px, pontas arredondadas, cor `currentColor`). Use `UniCIVE.Icon` ou os nomes em `iconStart` e `iconEnd`. Estados usam formatos distintos: círculo com visto (sucesso), círculo com X (erro), triângulo (atenção) e círculo com i (informação). Ícone novo segue o mesmo traço; nunca misture com ícones preenchidos nem use emoji.
 
 ## O que o manual não define
 
-O manual de marca traz paleta, tipografia, assinaturas e setorização. Os valores abaixo foram propostos para os apps e podem ser ajustados: neutros esverdeados (`bg`, `surface`, `surface-sunken`, `ink`, `ink-muted`, `border`, `border-strong`, `tint`), cores de estado, `primary-hover`, `accent-hover`, `danger-solid`, `disabled-*`, `header-*`, anel de foco, o tema escuro em grafite, escala de espaçamento, raios, ícones e os componentes (Button, TextField, Select, Checkbox, Badge, Card, Alert, DataTable, Tabs, AppHeader, Sidebar, Topbar, Icon).
+O manual de marca traz paleta, tipografia, assinaturas e setorização. Os valores abaixo foram propostos para os apps e podem ser ajustados: neutros esverdeados (`bg`, `surface`, `surface-sunken`, `ink`, `ink-muted`, `border`, `border-strong`, `tint`), cores de estado, `primary-hover`, `accent-hover`, `danger-solid`, `disabled-*`, `header-*`, anel de foco, o tema escuro em grafite (com divisória `header-divider` verde escura visível), escala de espaçamento, raios, ícones e os componentes (Button, TextField, Select, Checkbox, Badge, Card, Alert, DataTable, Tabs, AppHeader, Sidebar, Topbar, Avatar, SectionHeader, Chip, Modal, CommandPalette, SearchTrigger, Hero, Icon).
 
 ## Componentes e props
 

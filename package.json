@@ -1,6 +1,6 @@
 {
   "name": "@unicive/design-system",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Design system do UniCIVE: tokens, tema Tailwind, componentes React, fontes e logos.",
   "type": "module",
   "main": "./dist/index.mjs",

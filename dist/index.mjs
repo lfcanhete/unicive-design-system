@@ -43,6 +43,8 @@ const UniCIVE = (function (React) {
     book: [['path', { d: 'M3 2.5h7.5a2 2 0 0 1 2 2v9H5a2 2 0 0 1-2-2z' }], ['path', { d: 'M3 11.5a2 2 0 0 1 2-2h7.5' }]],
     clock: [['circle', { cx: 8, cy: 8, r: 6 }], ['path', { d: 'M8 4.6V8l2.2 1.4' }]],
     'log-out': [['path', { d: 'M6.5 2.5h-3v11h3M10 5.5L12.8 8 10 10.5M12.8 8H6.5' }]],
+    sun: [['circle', { cx: 8, cy: 8, r: 2.8 }], ['path', { d: 'M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1' }]],
+    moon: [['path', { d: 'M13.4 9.6A5.6 5.6 0 0 1 6.4 2.6a5.6 5.6 0 1 0 7 7Z' }]],
     sliders: [['path', { d: 'M2.5 4.5h3M10.5 4.5h3M2.5 8h7M13.5 8h0M2.5 11.5h1.5M8.5 11.5h5' }], ['circle', { cx: 8, cy: 4.5, r: 1.8 }], ['circle', { cx: 11.5, cy: 8, r: 1.8 }], ['circle', { cx: 6, cy: 11.5, r: 1.8 }]]
   };
 
@@ -350,6 +352,23 @@ const UniCIVE = (function (React) {
     return String(name || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(function (p) { return p[0].toUpperCase(); }).join('');
   }
 
+  /* ---------- Avatar */
+  function Avatar(props) {
+    var size = props.size || 32;
+    var style = { width: size, height: size, fontSize: Math.max(12, Math.round(size * 0.36)) };
+    var decorative = !!props.decorative;
+    if (props.src) {
+      return h('img', {
+        className: cx('uc-avatar', 'uc-avatar--photo', props.className), src: props.src, width: size, height: size, style: style,
+        alt: decorative ? '' : props.name, 'aria-hidden': decorative ? 'true' : undefined
+      });
+    }
+    return h('span', {
+      className: cx('uc-avatar', props.className), style: size === 32 ? undefined : style, title: decorative ? undefined : props.name,
+      role: decorative ? undefined : 'img', 'aria-label': decorative ? undefined : props.name, 'aria-hidden': decorative ? 'true' : undefined
+    }, initials(props.name));
+  }
+
   function AppHeader(props) {
     var nav = props.nav || [];
     return h('header', { className: cx('uc-header', props.className) },
@@ -361,7 +380,7 @@ const UniCIVE = (function (React) {
       })),
       (props.children || props.user) ? h('div', { className: 'uc-header__actions' },
         props.children,
-        props.user ? h('span', { className: 'uc-avatar', title: props.user.name, role: 'img', 'aria-label': props.user.name }, initials(props.user.name)) : null) : null
+        props.user ? h(Avatar, { name: props.user.name, src: props.user.photoSrc }) : null) : null
     );
   }
 
@@ -399,8 +418,10 @@ const UniCIVE = (function (React) {
 
     function link(item, extra) {
       var count = item.count != null && item.count > 0 ? item.count : null;
-      return h('a', {
-        className: cx('uc-sidebar__link', extra), href: item.href || '#',
+      var asLink = !!item.href;
+      return h(asLink ? 'a' : 'button', {
+        className: cx('uc-sidebar__link', item.tone === 'danger' && 'uc-sidebar__link--danger', extra),
+        href: asLink ? item.href : undefined, type: asLink ? undefined : 'button',
         'aria-current': item.id === current ? 'page' : undefined,
         'data-branch': inBranch(item) ? 'true' : undefined,
         title: collapsed ? item.label + (count ? ' (' + count + ')' : '') : undefined,
@@ -436,15 +457,44 @@ const UniCIVE = (function (React) {
       ? (props.logoCompactSrc ? h('img', { className: 'uc-sidebar__symbol', src: props.logoCompactSrc, alt: '' }) : h('span', { 'aria-hidden': 'true' }, 'U'))
       : (props.logoSrc ? h('img', { className: 'uc-sidebar__logo', src: props.logoSrc, alt: '' }) : h('span', { 'aria-hidden': 'true' }, 'UniCIVE'));
 
+    var collapseInHeader = props.collapseButton === 'header';
+    var account = props.account;
+    var accountItems = props.accountItems || [];
+
+    var collapseHeader = collapseInHeader ? h('button', {
+      type: 'button', className: 'uc-sidebar__collapse uc-sidebar__collapse--header', 'aria-pressed': collapsed ? 'true' : 'false',
+      'aria-label': collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral', title: collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral',
+      onClick: function () { setCollapsed(!collapsed); }
+    }, h(Icon, { name: 'panel-left', size: 18 })) : null;
+
+    var collapseFooter = collapseInHeader ? null : h('button', {
+      type: 'button', className: 'uc-sidebar__collapse', 'aria-pressed': collapsed ? 'true' : 'false',
+      'aria-label': collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral', title: collapsed ? 'Expandir menu lateral' : undefined,
+      onClick: function () { setCollapsed(!collapsed); }
+    }, h(Icon, { name: collapsed ? 'chevron-right' : 'panel-left', size: 18 }), h('span', { className: 'uc-sidebar__text' }, 'Recolher menu'));
+
+    var accountBlock = (account || accountItems.length) ? h('div', { className: 'uc-sidebar__account' },
+      account ? h(account.href ? 'a' : 'div', {
+        className: 'uc-sidebar__link uc-sidebar__link--account', href: account.href,
+        'aria-current': account.current ? 'page' : undefined, title: collapsed ? account.name : undefined
+      },
+        h(Avatar, { name: account.name, src: account.photoSrc, decorative: true }),
+        h('span', { className: 'uc-sidebar__text' },
+          h('span', { className: 'uc-sidebar__account-name' }, account.name),
+          account.role ? h('span', { className: 'uc-sidebar__account-role' }, account.role) : null)) : null,
+      accountItems.length ? h('ul', { className: 'uc-sidebar__list' }, accountItems.map(renderItem)) : null) : null;
+
     return h(React.Fragment, null,
       h('aside', {
         ref: asideRef, tabIndex: -1, onKeyDown: onKeyDown,
         className: cx('uc-sidebar', props.className),
-        'data-collapsed': collapsed ? 'true' : 'false', 'data-open': props.open ? 'true' : 'false'
+        'data-collapsed': collapsed ? 'true' : 'false', 'data-open': props.open ? 'true' : 'false',
+        'data-collapse': collapseInHeader ? 'header' : 'footer'
       },
         h('div', { className: 'uc-sidebar__top' },
           h('a', { className: 'uc-sidebar__brand', href: props.homeHref || '#', 'aria-label': brandLabel }, brand,
             props.title && !collapsed ? h('span', { className: 'uc-sidebar__title' }, props.title) : null),
+          collapseHeader,
           props.onClose ? h('button', { type: 'button', className: 'uc-sidebar__close', 'aria-label': 'Fechar menu', onClick: props.onClose }, h(Icon, { name: 'close', size: 18 })) : null),
         h('nav', { className: 'uc-sidebar__nav', 'aria-label': props.label || 'Principal' },
           groups.map(function (g, gi) {
@@ -456,11 +506,8 @@ const UniCIVE = (function (React) {
         h('div', { className: 'uc-sidebar__foot' },
           props.footerItems && props.footerItems.length ? h('ul', { className: 'uc-sidebar__list' }, props.footerItems.map(renderItem)) : null,
           props.footer,
-          h('button', {
-            type: 'button', className: 'uc-sidebar__collapse', 'aria-pressed': collapsed ? 'true' : 'false',
-            'aria-label': collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral', title: collapsed ? 'Expandir menu lateral' : undefined,
-            onClick: function () { setCollapsed(!collapsed); }
-          }, h(Icon, { name: collapsed ? 'chevron-right' : 'panel-left', size: 18 }), h('span', { className: 'uc-sidebar__text' }, 'Recolher menu')))),
+          accountBlock,
+          collapseFooter)),
       h('div', { className: 'uc-sidebar__scrim', 'data-open': props.open ? 'true' : 'false', 'aria-hidden': 'true', onClick: props.onClose }));
   }
 
@@ -476,14 +523,184 @@ const UniCIVE = (function (React) {
         props.children,
         props.user ? h('span', { className: 'uc-topbar__user' },
           props.user.role ? h('span', { className: 'uc-topbar__role' }, props.user.role) : null,
-          h('span', { className: 'uc-avatar', title: props.user.name, role: 'img', 'aria-label': props.user.name }, initials(props.user.name))) : null) : null);
+          h(Avatar, { name: props.user.name, src: props.user.photoSrc })) : null) : null);
+  }
+
+  /* ---------- SectionHeader */
+  function SectionHeader(props) {
+    var Tag = props.as || 'h2';
+    return h('div', { className: cx('uc-section', props.className) },
+      h(Tag, { id: props.id, className: 'uc-section__title' }, props.title),
+      props.count != null ? h('span', { className: 'uc-section__count' }, props.count) : null,
+      h('div', { className: 'uc-section__rule', 'aria-hidden': 'true' }),
+      props.children);
+  }
+
+  /* ---------- Chip */
+  function Chip(props) {
+    var asLink = !!props.href;
+    var blank = props.target === '_blank';
+    return h(asLink ? 'a' : 'button', {
+      className: cx('uc-chip', props.className), title: props.title,
+      href: asLink ? props.href : undefined, target: asLink ? props.target : undefined,
+      rel: asLink && blank ? 'noopener noreferrer' : undefined, type: asLink ? undefined : 'button', onClick: props.onClick
+    },
+      props.iconStart ? renderIcon(props.iconStart, 14) : null,
+      props.children,
+      props.external ? h(Icon, { name: 'external', size: 14, label: 'Abre em nova aba' }) : null);
+  }
+
+  /* ---------- Diálogos: foco, Esc, rolagem travada e foco devolvido ao fechar */
+  function useDialog(open, onClose, panelRef) {
+    var latest = React.useRef(onClose);
+    latest.current = onClose;
+    React.useEffect(function () {
+      if (!open) return undefined;
+      var previous = document.activeElement;
+      var overflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      function focusables() {
+        var root = panelRef.current;
+        return root ? Array.prototype.slice.call(root.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')) : [];
+      }
+      var first = focusables()[0];
+      if (panelRef.current) (panelRef.current.querySelector('[data-autofocus]') || first || panelRef.current).focus();
+      function onKey(e) {
+        if (e.key === 'Escape') { e.stopPropagation(); if (latest.current) latest.current(); return; }
+        if (e.key !== 'Tab') return;
+        var items = focusables();
+        if (!items.length) { e.preventDefault(); return; }
+        var a = items[0], z = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+      document.addEventListener('keydown', onKey);
+      return function () {
+        document.removeEventListener('keydown', onKey);
+        document.body.style.overflow = overflow;
+        if (previous && previous.focus) previous.focus();
+      };
+    }, [open]);
+  }
+
+  /* ---------- Modal */
+  function Modal(props) {
+    var ref = React.useRef(null);
+    var uid = React.useId().replace(/:/g, '');
+    useDialog(!!props.open, props.onClose, ref);
+    if (!props.open) return null;
+    return h('div', { className: 'uc-modal' },
+      h('div', { className: 'uc-modal__scrim', 'aria-hidden': 'true', onClick: props.onClose }),
+      h('div', {
+        ref: ref, role: props.role || 'dialog', 'aria-modal': 'true', tabIndex: -1,
+        'aria-labelledby': 'uc-modal-t' + uid, 'aria-describedby': props.description ? 'uc-modal-d' + uid : undefined,
+        className: cx('uc-modal__panel', 'uc-modal__panel--' + (props.size || 'md'), props.className)
+      },
+        h('div', { className: 'uc-modal__head' },
+          h('div', { className: 'uc-modal__heading' },
+            h('h2', { id: 'uc-modal-t' + uid, className: 'uc-modal__title' }, props.title),
+            props.description ? h('p', { id: 'uc-modal-d' + uid, className: 'uc-modal__desc' }, props.description) : null),
+          h('button', { type: 'button', className: 'uc-modal__close', 'aria-label': props.closeLabel || 'Fechar diálogo', onClick: props.onClose }, h(Icon, { name: 'close', size: 18 }))),
+        props.children ? h('div', { className: 'uc-modal__body' }, props.children) : null,
+        props.footer ? h('div', { className: 'uc-modal__foot' }, props.footer) : null));
+  }
+
+  /* ---------- CommandPalette ("spotlight") e SearchTrigger */
+  function plain(text) {
+    return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function CommandPalette(props) {
+    var panel = React.useRef(null);
+    var list = React.useRef(null);
+    var uid = React.useId().replace(/:/g, '');
+    var termState = React.useState('');
+    var activeState = React.useState(0);
+    var term = termState[0], active = activeState[0];
+    useDialog(!!props.open, props.onClose, panel);
+    React.useEffect(function () { if (!props.open) { termState[1](''); activeState[1](0); } }, [props.open]);
+
+    var all = props.items || [];
+    var t = plain(term.trim());
+    var results = !t || props.filter === false ? all : all.map(function (it) {
+      var name = plain(it.label);
+      var score = name.indexOf(t) === 0 ? 3 : name.indexOf(t) > -1 ? 2 : (plain(it.description).indexOf(t) > -1 ? 1 : 0);
+      return { it: it, score: score };
+    }).filter(function (r) { return r.score > 0; }).sort(function (a, b) { return b.score - a.score; }).map(function (r) { return r.it; });
+
+    React.useEffect(function () {
+      if (!props.open || !list.current) return;
+      var el = list.current.querySelector('[data-index="' + active + '"]');
+      if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+    }, [active, props.open]);
+
+    if (!props.open) return null;
+
+    function choose(item) {
+      if (!item) return;
+      var navigates = !item.onSelect && item.href && !item.external;
+      if (item.onSelect) item.onSelect(item);
+      else if (item.href) { if (item.external) window.open(item.href, '_blank', 'noopener,noreferrer'); else window.location.href = item.href; }
+      if (!navigates && props.onClose) props.onClose();
+    }
+    function onKeyDown(e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (results.length) activeState[1]((active + 1) % results.length); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (results.length) activeState[1]((active - 1 + results.length) % results.length); }
+      else if (e.key === 'Enter') { e.preventDefault(); choose(results[active]); }
+    }
+    var label = props.label || 'Buscar';
+    return h('div', { className: 'uc-palette', onKeyDown: onKeyDown },
+      h('div', { className: 'uc-modal__scrim', 'aria-hidden': 'true', onClick: props.onClose }),
+      h('div', { ref: panel, role: 'dialog', 'aria-modal': 'true', 'aria-label': label, tabIndex: -1, className: 'uc-palette__panel' },
+        h('div', { className: 'uc-palette__bar' },
+          h(Icon, { name: 'search', size: 18 }),
+          h('input', {
+            type: 'text', 'data-autofocus': 'true', className: 'uc-palette__input', role: 'combobox', 'aria-expanded': 'true',
+            'aria-controls': 'uc-pal-' + uid, 'aria-activedescendant': results[active] ? 'uc-pal-' + uid + '-' + active : undefined,
+            'aria-label': label, placeholder: props.placeholder || label, autoComplete: 'off', value: term,
+            onChange: function (e) { termState[1](e.target.value); activeState[1](0); }
+          }),
+          h('kbd', { className: 'uc-kbd uc-palette__esc' }, 'esc')),
+        results.length ? h('ul', { ref: list, id: 'uc-pal-' + uid, role: 'listbox', 'aria-label': 'Resultados', className: 'uc-palette__list' },
+          results.map(function (it, i) {
+            return h('li', {
+              key: it.id, id: 'uc-pal-' + uid + '-' + i, 'data-index': i, role: 'option', 'aria-selected': i === active ? 'true' : 'false',
+              className: 'uc-palette__item', onMouseMove: function () { if (i !== active) activeState[1](i); }, onClick: function () { choose(it); }
+            },
+              h('span', { className: 'uc-palette__icon', 'aria-hidden': 'true' }, it.icon ? renderIcon(it.icon, 18) : null),
+              h('span', { className: 'uc-palette__text' },
+                h('span', { className: 'uc-palette__name' }, it.label),
+                it.description ? h('span', { className: 'uc-palette__desc' }, it.description) : null),
+              it.badge ? h(Badge, { size: 'sm' }, it.badge) : null,
+              h(Icon, { name: it.external ? 'external' : 'chevron-right', size: 16, className: 'uc-palette__go' }));
+          })) : h('div', { role: 'status', className: 'uc-palette__empty' }, props.emptyText || ('Nada encontrado para “' + term.trim() + '”. Tente uma palavra mais curta.')),
+        h('div', { className: 'uc-palette__hints' }, h('span', null, '↑ ↓ escolher'), h('span', null, 'Enter abrir'), h('span', null, 'Esc fechar'))));
+  }
+
+  function SearchTrigger(props) {
+    return h('button', { type: 'button', className: cx('uc-search-trigger', props.className), onClick: props.onClick, 'aria-haspopup': 'dialog', 'aria-keyshortcuts': props.shortcut === undefined ? '/' : (props.shortcut || undefined) },
+      h(Icon, { name: 'search', size: 16 }),
+      h('span', null, props.label || 'Buscar'),
+      props.shortcut === '' ? null : h('kbd', { className: 'uc-kbd', 'aria-hidden': 'true' }, props.shortcut === undefined ? '/' : props.shortcut));
+  }
+
+  /* ---------- Hero */
+  function Hero(props) {
+    var Tag = props.as || 'h1';
+    return h('section', { className: cx('uc-hero', props.className), 'aria-label': props.label },
+      props.markSrc ? h('img', { className: 'uc-hero__mark', src: props.markSrc, alt: '', 'aria-hidden': 'true' }) : null,
+      h('div', { className: 'uc-hero__body' },
+        props.eyebrow ? h('p', { className: 'uc-hero__eyebrow' }, props.eyebrow) : null,
+        h(Tag, { className: 'uc-hero__title' }, props.title),
+        props.children));
   }
 
   return {
     Button: Button, TextField: TextField, Select: Select, Checkbox: Checkbox, Badge: Badge, Card: Card,
-    Alert: Alert, DataTable: DataTable, Tabs: Tabs, AppHeader: AppHeader, Sidebar: Sidebar, Topbar: Topbar, Icon: Icon, iconNames: Object.keys(ICONS)
+    Alert: Alert, DataTable: DataTable, Tabs: Tabs, AppHeader: AppHeader, Sidebar: Sidebar, Topbar: Topbar, Avatar: Avatar, SectionHeader: SectionHeader, Chip: Chip, Modal: Modal,
+    CommandPalette: CommandPalette, SearchTrigger: SearchTrigger, Hero: Hero, Icon: Icon, iconNames: Object.keys(ICONS)
   };
 })(React);
 
-export const { Button, TextField, Select, Checkbox, Badge, Card, Alert, DataTable, Tabs, AppHeader, Sidebar, Topbar, Icon, iconNames } = UniCIVE;
+export const { Button, TextField, Select, Checkbox, Badge, Card, Alert, DataTable, Tabs, AppHeader, Sidebar, Topbar, Avatar, SectionHeader, Chip, Modal, CommandPalette, SearchTrigger, Hero, Icon, iconNames } = UniCIVE;
 export default UniCIVE;

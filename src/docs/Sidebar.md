@@ -11,3 +11,11 @@ Menu lateral do app, na cor da marca, com grupos, ícones, subitens, contador e 
 - Abaixo de 960px a barra vira gaveta: `open` abre, Esc, o fundo, o botão de fechar e qualquer link chamam `onClose`. Ligue `open` ao botão de menu da `Topbar`.
 - Todo ícone vem de `Icon` (`grid`, `checklist`, `database`, `users`, `book`, `clock`, `upload`, `download`, `plus`). O foco de teclado é amarelo e nunca é removido.
 - Itens de navegação são links de verdade (`href`); use `onClick` só para navegação sem recarregar a página (`preventDefault`).
+- **Botão de recolher:** `collapseButton="footer"` (padrão) mostra o item "Recolher menu" no rodapé. `collapseButton="header"` troca por um botão redondo só com ícone no canto do cabeçalho, ao lado do logo; recolhida, ele desce para logo abaixo do símbolo. O `header` é o recomendado para apps novos.
+- **Itens de ação:** um item sem `href` vira `<button>`, para ações que não navegam (alternar tema, sair). Combine com `onClick`. Tema escuro: use os ícones `sun` e `moon`.
+- **`tone: 'danger'`** no item deixa o fundo vermelho ao passar o mouse e ao focar (token `danger-solid`), para "Sair" e outras ações que encerram algo.
+- **Conta da pessoa:** `account` (`{name, role?, photoSrc?, href?, current?}`) mostra avatar, nome e papel no rodapé, depois dos `footerItems`. Com `href` vira link (ex.: "Minha conta"). `accountItems` coloca itens logo abaixo (ex.: "Sair"). Isso dispensa a `Topbar` quando o menu lateral concentra a pessoa, o tema e a saída.
+- Ordem do rodapé: `footerItems` (Administração, Tema), `footer`, conta, `accountItems`, e por fim o botão de recolher (no modo `footer`).
+- Com ações no menu lateral, a barra do topo (`Topbar`) pode ser dispensada. No celular, ofereça um botão de menu para abrir a gaveta (`open`).
+- No tema escuro a divisória e o contorno do item ativo usam `header-divider`, agora um verde escuro visível (`#39604d`), no lugar do cinza que sumia contra o fundo.
+

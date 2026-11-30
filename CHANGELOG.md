@@ -1,5 +1,19 @@
 # Histórico de versões
 
+## 1.3.0
+
+Tudo é aditivo: quem não usa as props e os componentes novos não vê mudança, com uma exceção (divisória do tema escuro, abaixo).
+
+- **Novos componentes:** `Avatar` (foto ou iniciais), `SectionHeader` (rótulo de seção com contador, linha e ação), `Chip` (atalho em pílula), `Modal` (diálogo com foco preso, Esc e rolagem travada), `CommandPalette` e `SearchTrigger` (busca rápida estilo spotlight) e `Hero` (banner de abertura, com variante própria no tema escuro). Guias em `src/docs/`.
+- **`Sidebar`:**
+  - `collapseButton="header"`: botão de recolher só com ícone no cabeçalho (o padrão `footer` não muda).
+  - Item sem `href` vira botão de ação; `tone: 'danger'` deixa o item vermelho no hover.
+  - `account` e `accountItems`: conta da pessoa (foto, nome, papel) e itens abaixo, como "Sair".
+- **`Topbar`, `AppHeader`:** `user.photoSrc` mostra a foto no lugar das iniciais.
+- **Ícones novos:** `sun` e `moon` (agora são 34).
+- **Tema escuro (único ajuste visual em quem já usa o pacote):** o token `header-divider` passa de `#2c302e` para `#39604d`. A linha do lado direito do `Sidebar`, as divisórias do rodapé, o contorno do item ativo e a borda inferior do `AppHeader` ficam visíveis contra o grafite. No tema claro nada muda.
+- Origem: componentes e ajustes criados no Hub UniCIVE (portal, menu lateral, Minha conta) e promovidos ao sistema, conforme a regra de que o que mais de um app usa vira proposta para o pacote.
+
 ## 1.2.0
 
 - **`Sidebar`:** nova prop `footerItems`, para itens fixos no rodapé da barra (ex.: Configurações).

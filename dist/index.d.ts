@@ -5,7 +5,7 @@ export type IconName =
   | 'success' | 'danger' | 'warning' | 'info' | 'close' | 'check' | 'minus' | 'plus'
   | 'search' | 'download' | 'upload' | 'chevron-down' | 'chevron-right' | 'arrow-up'
   | 'arrow-down' | 'sort' | 'refresh' | 'edit' | 'trash' | 'external' | 'filter'
-  | 'menu' | 'chevron-left' | 'panel-left' | 'grid' | 'checklist' | 'database' | 'users' | 'book' | 'clock' | 'log-out' | 'sliders';
+  | 'menu' | 'chevron-left' | 'panel-left' | 'grid' | 'checklist' | 'database' | 'users' | 'book' | 'clock' | 'log-out' | 'sliders' | 'sun' | 'moon';
 
 export type IconProps = {
   name: IconName;
@@ -198,8 +198,8 @@ export type AppHeaderProps = {
   nav?: { id: string; label: string; href?: string; onClick?: (e: React.MouseEvent) => void }[];
   /** Id do item ativo. */
   current?: string;
-  /** Mostra as iniciais à direita. */
-  user?: { name: string };
+  /** Mostra a foto (`photoSrc`) ou, sem ela, as iniciais à direita. */
+  user?: { name: string; photoSrc?: string };
   className?: string;
   /** Ações à direita. */
   children?: React.ReactNode;
@@ -213,6 +213,9 @@ export type SidebarLink = {
   icon?: IconName;
   /** Número em destaque (ex.: pendências). Some quando é 0. */
   count?: number;
+  /** `danger`: fica vermelho ao passar o mouse ou focar (ex.: Sair). */
+  tone?: 'danger';
+  /** Sem `href`, o item vira um botão de ação (ex.: alternar tema, Sair). */
   onClick?: (e: React.MouseEvent) => void;
 };
 
@@ -250,6 +253,12 @@ export type SidebarProps = {
   footerItems?: SidebarItem[];
   /** Conteúdo livre acima do botão de recolher. */
   footer?: React.ReactNode;
+  /** Onde fica o botão de recolher: `footer` (padrão, item "Recolher menu" no rodapé) ou `header` (botão só de ícone no cabeçalho, ao lado do logo). */
+  collapseButton?: 'footer' | 'header';
+  /** Conta da pessoa no rodapé: avatar (foto ou iniciais), nome e papel. Com `href` vira link. */
+  account?: { name: string; role?: string; photoSrc?: string; href?: string; current?: boolean };
+  /** Itens logo abaixo da conta (ex.: Sair, com `tone: 'danger'`). */
+  accountItems?: SidebarItem[];
   /** Nome da navegação para leitores de tela. Padrão: "Principal". */
   label?: string;
   className?: string;
@@ -261,9 +270,114 @@ export type TopbarProps = {
   menuOpen?: boolean;
   menuLabel?: string;
   title?: React.ReactNode;
-  /** `name` vira iniciais; `role` aparece como selo (some no celular). */
-  user?: { name: string; role?: string };
+  /** `name` vira iniciais (ou a foto, em `photoSrc`); `role` aparece como selo (some no celular). */
+  user?: { name: string; role?: string; photoSrc?: string };
   /** Ações à direita, antes do usuário. */
+  children?: React.ReactNode;
+  className?: string;
+};
+
+export type AvatarProps = {
+  /** Nome da pessoa: vira as iniciais e o nome acessível. */
+  name: string;
+  /** Foto; sem ela, mostra as iniciais. */
+  src?: string;
+  /** Lado em px. Padrão: 32. */
+  size?: number;
+  /** Use quando o nome já aparece em texto ao lado: o avatar fica escondido de leitores de tela. */
+  decorative?: boolean;
+  className?: string;
+};
+
+export type SectionHeaderProps = {
+  title: React.ReactNode;
+  /** Contador ao lado do título. */
+  count?: number | string;
+  /** Nível do título. Padrão: "h2". */
+  as?: 'h2' | 'h3' | 'h4';
+  id?: string;
+  /** Ação à direita da linha (ex.: SearchTrigger). */
+  children?: React.ReactNode;
+  className?: string;
+};
+
+export type ChipProps = {
+  /** Com `href` vira link; sem ele, botão. */
+  href?: string;
+  target?: string;
+  onClick?: (e: React.MouseEvent) => void;
+  iconStart?: IconName | React.ReactNode;
+  /** Mostra o ícone de abrir em nova aba no fim. */
+  external?: boolean;
+  title?: string;
+  children?: React.ReactNode;
+  className?: string;
+};
+
+export type ModalProps = {
+  open: boolean;
+  /** Esc, clique no fundo e botão de fechar chamam esta função. */
+  onClose: () => void;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** Botões do rodapé (no máximo um `primary` ou `danger`). */
+  footer?: React.ReactNode;
+  /** sm 400px · md 520px · lg 720px. Padrão: "md". */
+  size?: 'sm' | 'md' | 'lg';
+  /** Use "alertdialog" em confirmações destrutivas. Padrão: "dialog". */
+  role?: 'dialog' | 'alertdialog';
+  closeLabel?: string;
+  children?: React.ReactNode;
+  className?: string;
+};
+
+export type CommandPaletteItem = {
+  id: string;
+  label: string;
+  description?: string;
+  icon?: IconName | React.ReactNode;
+  /** Selo à direita (ex.: "Link"). */
+  badge?: string;
+  /** Endereço a abrir. Ignorado quando há `onSelect`. */
+  href?: string;
+  /** Abre `href` em nova aba. */
+  external?: boolean;
+  onSelect?: (item: CommandPaletteItem) => void;
+};
+
+export type CommandPaletteProps = {
+  open: boolean;
+  onClose: () => void;
+  items: CommandPaletteItem[];
+  /** Nome acessível e texto de exemplo do campo. Padrão: "Buscar". */
+  label?: string;
+  placeholder?: string;
+  /** Texto quando nada é encontrado. Padrão: "Nada encontrado para “…”. Tente uma palavra mais curta." */
+  emptyText?: string;
+  /** `false` desliga o filtro interno (use quando a busca é feita fora, no servidor). */
+  filter?: boolean;
+};
+
+export type SearchTriggerProps = {
+  onClick: () => void;
+  /** Padrão: "Buscar". */
+  label?: string;
+  /** Tecla mostrada ao lado. Padrão: "/". Passe "" para esconder. O atalho em si é do app. */
+  shortcut?: string;
+  className?: string;
+};
+
+export type HeroProps = {
+  /** Rótulo pequeno em caixa alta acima do título. */
+  eyebrow?: string;
+  /** Título em uma linha (o banner tem altura fixa); use frases curtas. */
+  title: React.ReactNode;
+  /** Símbolo do UniCIVE como marca d'água (`unicive-simbolo-branco.svg`). */
+  markSrc?: string;
+  /** Nível do título. Padrão: "h1". */
+  as?: 'h1' | 'h2';
+  /** Nome acessível da região. */
+  label?: string;
   children?: React.ReactNode;
   className?: string;
 };
@@ -281,11 +395,19 @@ export declare function Tabs(props: TabsProps): El;
 export declare function AppHeader(props: AppHeaderProps): El;
 export declare function Sidebar(props: SidebarProps): El;
 export declare function Topbar(props: TopbarProps): El;
+export declare function Avatar(props: AvatarProps): El;
+export declare function SectionHeader(props: SectionHeaderProps): El;
+export declare function Chip(props: ChipProps): El;
+export declare function Modal(props: ModalProps): El;
+export declare function CommandPalette(props: CommandPaletteProps): El;
+export declare function SearchTrigger(props: SearchTriggerProps): El;
+export declare function Hero(props: HeroProps): El;
 export declare function Icon(props: IconProps): El;
 export declare const iconNames: IconName[];
 declare const UniCIVE: {
   Button: typeof Button; TextField: typeof TextField; Select: typeof Select; Checkbox: typeof Checkbox;
   Badge: typeof Badge; Card: typeof Card; Alert: typeof Alert; DataTable: typeof DataTable; Tabs: typeof Tabs;
-  AppHeader: typeof AppHeader; Sidebar: typeof Sidebar; Topbar: typeof Topbar; Icon: typeof Icon; iconNames: IconName[];
+  AppHeader: typeof AppHeader; Sidebar: typeof Sidebar; Topbar: typeof Topbar; Avatar: typeof Avatar; SectionHeader: typeof SectionHeader;
+  Chip: typeof Chip; Modal: typeof Modal; CommandPalette: typeof CommandPalette; SearchTrigger: typeof SearchTrigger; Hero: typeof Hero; Icon: typeof Icon; iconNames: IconName[];
 };
 export default UniCIVE;

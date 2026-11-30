@@ -1,6 +1,6 @@
 # @unicive/design-system
 
-Design system do UniCIVE em uma pasta só: tokens (CSS e JSON), tema Tailwind v3 e v4, componentes React (Button, TextField, Select, Checkbox, Badge, Card, Alert, DataTable, Tabs, AppHeader, Sidebar, Topbar, Icon), fonte Rethink Sans, logos em SVG e guia de marca. Funciona em Next.js, Vite, Replit, HTML puro e Moodle.
+Design system do UniCIVE em uma pasta só: tokens (CSS e JSON), tema Tailwind v3 e v4, componentes React (Button, TextField, Select, Checkbox, Badge, Card, Alert, DataTable, Tabs, AppHeader, Sidebar, Topbar, Avatar, SectionHeader, Chip, Modal, CommandPalette, SearchTrigger, Hero, Icon), fonte Rethink Sans, logos em SVG e guia de marca. Funciona em Next.js, Vite, Replit, HTML puro e Moodle.
 
 ```
 dist/        tokens.css, components.css, styles.css (os dois juntos), index.mjs (React), unicive.umd.js (sem build), index.d.ts, tokens.json
