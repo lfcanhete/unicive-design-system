@@ -615,7 +615,7 @@
     var activeState = React.useState(0);
     var term = termState[0], active = activeState[0];
     useDialog(!!props.open, props.onClose, panel);
-    React.useEffect(function () { if (!props.open) { termState[1](''); activeState[1](0); } }, [props.open]);
+    React.useEffect(function () { if (!props.open) { termState[1](''); activeState[1](0); if (props.onQueryChange) props.onQueryChange(''); } }, [props.open]);
 
     var all = props.items || [];
     var t = plain(term.trim());
@@ -655,7 +655,7 @@
             type: 'text', 'data-autofocus': 'true', className: 'uc-palette__input', role: 'combobox', 'aria-expanded': 'true',
             'aria-controls': 'uc-pal-' + uid, 'aria-activedescendant': results[active] ? 'uc-pal-' + uid + '-' + active : undefined,
             'aria-label': label, placeholder: props.placeholder || label, autoComplete: 'off', value: term,
-            onChange: function (e) { termState[1](e.target.value); activeState[1](0); }
+            onChange: function (e) { termState[1](e.target.value); activeState[1](0); if (props.onQueryChange) props.onQueryChange(e.target.value); }
           }),
           h('kbd', { className: 'uc-kbd uc-palette__esc' }, 'esc')),
         results.length ? h('ul', { ref: list, id: 'uc-pal-' + uid, role: 'listbox', 'aria-label': 'Resultados', className: 'uc-palette__list' },
@@ -670,7 +670,7 @@
                 it.description ? h('span', { className: 'uc-palette__desc' }, it.description) : null),
               it.badge ? h(Badge, { size: 'sm' }, it.badge) : null,
               h(Icon, { name: it.external ? 'external' : 'chevron-right', size: 16, className: 'uc-palette__go' }));
-          })) : h('div', { role: 'status', className: 'uc-palette__empty' }, props.emptyText || ('Nada encontrado para “' + term.trim() + '”. Tente uma palavra mais curta.')),
+          })) : h('div', { role: 'status', className: 'uc-palette__empty' }, props.loading ? (props.loadingText || 'Buscando…') : (props.emptyText || ('Nada encontrado para “' + term.trim() + '”. Tente uma palavra mais curta.'))),
         h('div', { className: 'uc-palette__hints' }, h('span', null, '↑ ↓ escolher'), h('span', null, 'Enter abrir'), h('span', null, 'Esc fechar'))));
   }
 

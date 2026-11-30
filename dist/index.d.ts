@@ -356,6 +356,12 @@ export type CommandPaletteProps = {
   emptyText?: string;
   /** `false` desliga o filtro interno (use quando a busca é feita fora, no servidor). */
   filter?: boolean;
+  /** Chamada a cada mudança do texto (e com "" ao fechar). Use com `filter={false}` para buscar no servidor. */
+  onQueryChange?: (term: string) => void;
+  /** Sem resultados e `loading`, mostra `loadingText` em vez de "nada encontrado". */
+  loading?: boolean;
+  /** Padrão: "Buscando…". */
+  loadingText?: string;
 };
 
 export type SearchTriggerProps = {

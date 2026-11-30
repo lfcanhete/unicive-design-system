@@ -2,6 +2,7 @@ Busca rápida no estilo "spotlight": uma caixa no alto da tela, com campo e list
 
 **Quem usa fornece:** `open`, `onClose` e `items` (`{id, label, description?, icon?, badge?, href?, external?, onSelect?}[]`). `label` e `placeholder` nomeiam o campo; `emptyText` troca o texto de "nada encontrado". `filter={false}` desliga o filtro interno (busca no servidor).
 
+- Busca no servidor: use `filter={false}`, `onQueryChange` (recebe o texto a cada mudança, e `""` ao fechar) e `loading`. Controle o atraso (debounce) e ignore respostas atrasadas no app.
 - Filtro interno: ignora maiúsculas e acentos; nome que começa com o termo vem primeiro, depois nome que contém, por fim a descrição.
 - Teclado: setas escolhem, Enter abre, Esc fecha. O foco fica no campo.
 - Ao escolher: `onSelect` roda se existir; senão `href` abre na mesma aba (ou em nova aba com `external`). A caixa fecha, exceto quando a página navega na mesma aba.
