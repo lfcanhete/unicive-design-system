@@ -4,7 +4,8 @@ export type IconName =
   | 'success' | 'danger' | 'warning' | 'info' | 'close' | 'check' | 'minus' | 'plus'
   | 'search' | 'download' | 'upload' | 'chevron-down' | 'chevron-right' | 'arrow-up'
   | 'arrow-down' | 'sort' | 'refresh' | 'edit' | 'trash' | 'external' | 'filter'
-  | 'menu' | 'chevron-left' | 'panel-left' | 'grid' | 'checklist' | 'database' | 'users' | 'book' | 'clock' | 'log-out' | 'sliders' | 'sun' | 'moon';
+  | 'menu' | 'chevron-left' | 'panel-left' | 'grid' | 'checklist' | 'database' | 'users' | 'book' | 'clock' | 'log-out' | 'sliders' | 'sun' | 'moon'
+  | 'home' | 'target' | 'bar-chart' | 'trophy' | 'medal' | 'heart-pulse' | 'lightbulb' | 'shield-check' | 'graduation-cap' | 'calendar-check' | 'flag' | 'bell' | 'user' | 'file' | 'lock' | 'trending-up' | 'hand-helping';
 
 export type IconProps = {
   name: IconName;
@@ -385,6 +386,36 @@ export type HeroProps = {
   label?: string;
   children?: React.ReactNode;
   className?: string;
+};
+
+export type ProgressBarProps = {
+  /** Valor atual (limitado entre 0 e `max`). */
+  value: number;
+  /** Valor máximo. Padrão: 100. */
+  max?: number;
+  /** Rótulo visível e obrigatório. */
+  label: string;
+  /** Texto exibido e anunciado por leitores de tela (ex.: "4 de 6 casas"). Sem ele, mostra a porcentagem. */
+  valueText?: string;
+  /** sm 6px · md 10px. Padrão: "md". */
+  size?: 'sm' | 'md';
+  className?: string;
+};
+
+export type ToastProps = {
+  open: boolean;
+  /** Chamado ao fechar pelo botão ou ao fim de `duration`. */
+  onClose: () => void;
+  /** Padrão: "info". */
+  kind?: 'success' | 'danger' | 'warning' | 'info';
+  /** Título opcional em destaque antes da mensagem. */
+  title?: string;
+  /** Tempo em ms para fechar sozinho. Padrão: 4000. Passe 0 para não fechar sozinho. */
+  duration?: number;
+  /** Rótulo do botão de fechar. Padrão: "Fechar aviso". */
+  closeLabel?: string;
+  className?: string;
+  children?: React.ReactNode;
 };
 
 export declare const iconNames: IconName[];

@@ -11,6 +11,12 @@
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); }
     .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; }
     .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); align-items: start; }
+    .stack { display: grid; gap: var(--space-4); }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .icons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: var(--space-2); }
+    .icon-tile { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font-size: 12px; line-height: 16px; text-align: center; }
+    .icon-tile--new { border-color: var(--primary); background: var(--tint); }
+    .icon-tile code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--ink-muted); }
   </style>
 </head>
 <body>
@@ -20,7 +26,18 @@
   <script src="../dist/unicive.umd.js"></script>
   <script>
     const h = React.createElement;
-    const { AppHeader, Button, Card, DataTable, Badge, Tabs, TextField, Select, Alert } = window.UniCIVE;
+    const { AppHeader, Button, Card, DataTable, Badge, Tabs, TextField, Select, Alert, SectionHeader, ProgressBar, Toast, Icon, iconNames } = window.UniCIVE;
+    const newIcons = new Set([
+      'home', 'target', 'bar-chart', 'trophy', 'medal', 'heart-pulse', 'lightbulb',
+      'shield-check', 'graduation-cap', 'calendar-check', 'flag', 'bell', 'user',
+      'file', 'lock', 'trending-up', 'hand-helping'
+    ]);
+    const toastSamples = {
+      success: { title: 'Evidência registrada', text: 'As alterações foram salvas no ciclo atual.' },
+      danger: { title: 'Não foi possível salvar', text: 'Revise os campos obrigatórios e tente novamente.' },
+      warning: { title: 'Prazo próximo', text: 'Falta 1 dia útil para o fechamento da publicação.' },
+      info: { title: 'Ciclo atualizado', text: 'A prévia do placar já está disponível para consulta.' }
+    };
     const rows = [
       { id: 1, curso: 'Administração', nivel: 'graduacao', nl: 'Graduação', alunos: 412, st: 'success', stl: 'Conciliado' },
       { id: 2, curso: 'Gestão Escolar', nivel: 'pos', nl: 'Pós-graduação', alunos: 87, st: 'warning', stl: 'Pendente' },
@@ -29,11 +46,16 @@
     function App() {
       const [theme, setTheme] = React.useState('light');
       const [tab, setTab] = React.useState('oferta');
+      const [toast, setToast] = React.useState(null);
       React.useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+      function showToast(kind) {
+        const sample = toastSamples[kind];
+        setToast({ kind, title: sample.title, text: sample.text });
+      }
       return h(React.Fragment, null,
         h(AppHeader, { logoSrc: '../logos/unicive-horizontal-sobre-escuro.svg', title: 'Exemplo', current: 'oferta', user: { name: 'Luiz Canhete' },
           nav: [{ id: 'oferta', label: 'Oferta' }, { id: 'ids', label: 'IDs Moodle' }] },
-          h(Button, { size: 'sm', variant: 'accent', onClick: () => setTheme(theme === 'light' ? 'dark' : 'light') }, theme === 'light' ? 'Tema escuro' : 'Tema claro')),
+          h(Button, { size: 'sm', variant: 'accent', iconStart: theme === 'light' ? 'moon' : 'sun', onClick: () => setTheme(theme === 'light' ? 'dark' : 'light') }, theme === 'light' ? 'Tema escuro' : 'Tema claro')),
         h('main', null,
           h('div', { className: 'row' },
             h('h1', { className: 'uc-h1', style: { margin: 0 } }, 'Oferta 2026/2'),
@@ -51,7 +73,32 @@
             { key: 'nivel', header: 'Nível', render: (r) => h(Badge, { sector: r.nivel, size: 'sm' }, r.nl) },
             { key: 'alunos', header: 'Alunos', numeric: true },
             { key: 'st', header: 'Situação', render: (r) => h(Badge, { status: r.st, size: 'sm' }, r.stl) }
-          ] })));
+          ] }),
+          h(SectionHeader, { title: 'ProgressBar e Toast (1.4.0)' }),
+          h('div', { className: 'kpis' },
+            h(Card, { title: 'Barras de progresso' },
+              h('div', { className: 'stack' },
+                h(ProgressBar, { label: 'Ciclo de dezembro', value: 4, max: 6, valueText: '4 de 6 casas' }),
+                h(ProgressBar, { label: 'Atividades concluídas', value: 75, max: 100, size: 'sm' }))),
+            h(Card, { title: 'Avisos flutuantes (Toast)' },
+              h('div', { className: 'stack' },
+                h('p', { style: { margin: 0 } }, 'Montados em portal no document.body; fecham em 4 s ou pelo botão.'),
+                h('div', { className: 'actions' },
+                  h(Button, { size: 'sm', variant: 'primary', iconStart: 'success', onClick: () => showToast('success') }, 'Mostrar sucesso'),
+                  h(Button, { size: 'sm', variant: 'danger', iconStart: 'danger', onClick: () => showToast('danger') }, 'Mostrar erro'),
+                  h(Button, { size: 'sm', variant: 'accent', iconStart: 'warning', onClick: () => showToast('warning') }, 'Mostrar atenção'),
+                  h(Button, { size: 'sm', variant: 'secondary', iconStart: 'info', onClick: () => showToast('info') }, 'Mostrar info'))))),
+          h(SectionHeader, { title: 'Ícones', count: iconNames.length }),
+          h('div', { className: 'icons-grid' },
+            iconNames.map((name) => h('div', { key: name, className: 'icon-tile' + (newIcons.has(name) ? ' icon-tile--new' : '') },
+              h(Icon, { name, size: 20 }),
+              h('code', null, name))))),
+        h(Toast, {
+          open: !!toast,
+          kind: toast ? toast.kind : 'info',
+          title: toast ? toast.title : undefined,
+          onClose: () => setToast(null)
+        }, toast ? toast.text : null));
     }
     ReactDOM.createRoot(document.getElementById('app')).render(h(App));
   </script>

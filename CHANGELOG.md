@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.4.0
+
+Tudo é aditivo: sem mudança em componentes existentes.
+
+- **Novos componentes:** `ProgressBar` (barra de progresso com rótulo obrigatório, `valueText`, tamanhos `sm`/`md` e `role="progressbar"`) e `Toast` (aviso flutuante fixo no canto montado em portal no `document.body`, com `role="status"`, ícone e palavra por `kind`, fechamento automático em 4 s e por botão, respeitando `prefers-reduced-motion`). Guias em `src/docs/ProgressBar.md` e `src/docs/Toast.md`.
+- **17 ícones novos no `Icon`:** `home`, `target`, `bar-chart`, `trophy`, `medal`, `heart-pulse`, `lightbulb`, `shield-check`, `graduation-cap`, `calendar-check`, `flag`, `bell`, `user`, `file`, `lock`, `trending-up` e `hand-helping` (agora são 51, no mesmo traço de 1.8px na grade de 16px).
+- **`examples/index.html`:** demonstra os 51 ícones, `ProgressBar` e `Toast` nos temas claro e escuro.
+
 ## 1.3.0
 
 Tudo é aditivo: quem não usa as props e os componentes novos não vê mudança, com uma exceção (divisória do tema escuro, abaixo).

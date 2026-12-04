@@ -318,3 +318,34 @@ div.uc-sidebar__link--account{cursor:default}
 [data-theme="dark"] .uc-hero__mark{opacity:.07}
 [data-theme="dark"] .uc-hero__eyebrow{color:var(--verde-claro);opacity:1}
 
+/* ---------- ProgressBar */
+.uc-progress{display:flex;flex-direction:column;gap:6px;width:100%;font-family:var(--font-sans);color:var(--ink)}
+.uc-progress__head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3)}
+.uc-progress__label{font-size:14px;line-height:20px;font-weight:600;color:var(--ink)}
+.uc-progress__value{flex:none;font-size:12px;line-height:16px;font-weight:600;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.uc-progress__track{width:100%;height:10px;overflow:hidden;border-radius:var(--radius-pill);background:var(--surface-sunken);box-shadow:inset 0 0 0 1px var(--border)}
+.uc-progress__fill{height:100%;border-radius:var(--radius-pill);background:var(--primary);transition:width .16s ease}
+.uc-progress--sm{gap:4px}
+.uc-progress--sm .uc-progress__label{font-size:12px;line-height:16px}
+.uc-progress--sm .uc-progress__track{height:6px}
+@media (prefers-reduced-motion:reduce){.uc-progress__fill{transition:none}}
+
+/* ---------- Toast: aviso flutuante fixo no canto, montado em portal no document.body */
+.uc-toast{box-sizing:border-box;position:fixed;right:var(--space-5);bottom:var(--space-5);z-index:80;display:flex;align-items:flex-start;gap:var(--space-3);width:min(400px,calc(100vw - 2 * var(--space-4)));padding:var(--space-3) var(--space-4);border:1px solid currentColor;border-radius:var(--radius-md);box-shadow:var(--shadow-overlay);font-family:var(--font-sans);font-size:14px;line-height:20px;animation:uc-toast-in .12s ease-out}
+.uc-toast__icon{margin-top:2px}
+.uc-toast__content{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.uc-toast__kind{margin:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.uc-toast__title{margin:0;font-weight:600;color:var(--ink)}
+.uc-toast__body{margin:0;color:var(--ink)}
+.uc-toast__close{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-4px -8px -4px 0;padding:0;border:0;border-radius:var(--radius-sm);background:transparent;color:inherit;cursor:pointer}
+.uc-toast__close:hover{background:var(--surface)}
+.uc-toast__close:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px}
+.uc-toast--success{background:var(--success-bg);color:var(--success-fg)}
+.uc-toast--danger{background:var(--danger-bg);color:var(--danger-fg)}
+.uc-toast--warning{background:var(--warning-bg);color:var(--warning-fg)}
+.uc-toast--info{background:var(--info-bg);color:var(--info-fg)}
+@keyframes uc-toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:480px){.uc-toast{right:var(--space-4);bottom:var(--space-4)}}
+@media (prefers-reduced-motion:reduce){.uc-toast{animation:none}}
+
+

@@ -80,10 +80,11 @@ const close = umd.lastIndexOf('})();');
 if (open < 0 || close < 0) throw new Error('src/components.js precisa ser uma IIFE "(function () { … })();"');
 let body = umd.slice(open + '(function () {'.length, close);
 if (!body.includes('var React = window.React;')) throw new Error('esperado "var React = window.React;"');
+if (!body.includes('var ReactDOM = window.ReactDOM;')) throw new Error('esperado "var ReactDOM = window.ReactDOM;"');
 if (!body.includes('window.UniCIVE = {')) throw new Error('esperado "window.UniCIVE = {"');
-body = body.replace('var React = window.React;', '').replace('window.UniCIVE = {', 'return {');
-const names = ['Button', 'TextField', 'Select', 'Checkbox', 'Badge', 'Card', 'Alert', 'DataTable', 'Tabs', 'AppHeader', 'Sidebar', 'Topbar', 'Avatar', 'SectionHeader', 'Chip', 'Modal', 'CommandPalette', 'SearchTrigger', 'Hero', 'Icon', 'iconNames'];
-const esm = `'use client';\n${HEAD}import * as React from 'react';\n\nconst UniCIVE = (function (React) {${body}})(React);\n\nexport const { ${names.join(', ')} } = UniCIVE;\nexport default UniCIVE;\n`;
+body = body.replace('var React = window.React;', '').replace('var ReactDOM = window.ReactDOM;', '').replace('window.UniCIVE = {', 'return {');
+const names = ['Button', 'TextField', 'Select', 'Checkbox', 'Badge', 'Card', 'Alert', 'DataTable', 'Tabs', 'AppHeader', 'Sidebar', 'Topbar', 'Avatar', 'SectionHeader', 'Chip', 'Modal', 'CommandPalette', 'SearchTrigger', 'Hero', 'ProgressBar', 'Toast', 'Icon', 'iconNames'];
+const esm = `'use client';\n${HEAD}import * as React from 'react';\nimport * as ReactDOM from 'react-dom';\n\nconst UniCIVE = (function (React, ReactDOM) {${body}})(React, ReactDOM);\n\nexport const { ${names.join(', ')} } = UniCIVE;\nexport default UniCIVE;\n`;
 fs.writeFileSync(out('dist/index.mjs'), esm);
 
 /* ---------- tipos */
@@ -109,13 +110,16 @@ export declare function Modal(props: ModalProps): El;
 export declare function CommandPalette(props: CommandPaletteProps): El;
 export declare function SearchTrigger(props: SearchTriggerProps): El;
 export declare function Hero(props: HeroProps): El;
+export declare function ProgressBar(props: ProgressBarProps): El;
+export declare function Toast(props: ToastProps): El | null;
 export declare function Icon(props: IconProps): El;
 export declare const iconNames: IconName[];
 declare const UniCIVE: {
   Button: typeof Button; TextField: typeof TextField; Select: typeof Select; Checkbox: typeof Checkbox;
   Badge: typeof Badge; Card: typeof Card; Alert: typeof Alert; DataTable: typeof DataTable; Tabs: typeof Tabs;
   AppHeader: typeof AppHeader; Sidebar: typeof Sidebar; Topbar: typeof Topbar; Avatar: typeof Avatar; SectionHeader: typeof SectionHeader;
-  Chip: typeof Chip; Modal: typeof Modal; CommandPalette: typeof CommandPalette; SearchTrigger: typeof SearchTrigger; Hero: typeof Hero; Icon: typeof Icon; iconNames: IconName[];
+  Chip: typeof Chip; Modal: typeof Modal; CommandPalette: typeof CommandPalette; SearchTrigger: typeof SearchTrigger; Hero: typeof Hero;
+  ProgressBar: typeof ProgressBar; Toast: typeof Toast; Icon: typeof Icon; iconNames: IconName[];
 };
 export default UniCIVE;
 `;

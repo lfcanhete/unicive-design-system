@@ -1,6 +1,7 @@
-/* @ds-bundle: {"format":4,"namespace":"UniCIVE","components":[{"name":"Button"},{"name":"TextField"},{"name":"Select"},{"name":"Checkbox"},{"name":"Badge"},{"name":"Card"},{"name":"Alert"},{"name":"DataTable"},{"name":"Tabs"},{"name":"AppHeader"},{"name":"Sidebar"},{"name":"Topbar"},{"name":"Avatar"},{"name":"SectionHeader"},{"name":"Chip"},{"name":"Modal"},{"name":"CommandPalette"},{"name":"SearchTrigger"},{"name":"Hero"},{"name":"Icon"}]} */
+/* @ds-bundle: {"format":4,"namespace":"UniCIVE","components":[{"name":"Button"},{"name":"TextField"},{"name":"Select"},{"name":"Checkbox"},{"name":"Badge"},{"name":"Card"},{"name":"Alert"},{"name":"DataTable"},{"name":"Tabs"},{"name":"AppHeader"},{"name":"Sidebar"},{"name":"Topbar"},{"name":"Avatar"},{"name":"SectionHeader"},{"name":"Chip"},{"name":"Modal"},{"name":"CommandPalette"},{"name":"SearchTrigger"},{"name":"Hero"},{"name":"ProgressBar"},{"name":"Toast"},{"name":"Icon"}]} */
 (function () {
   var React = window.React;
+  var ReactDOM = window.ReactDOM;
   var h = React.createElement;
 
   function cx() {
@@ -42,7 +43,24 @@
     'log-out': [['path', { d: 'M6.5 2.5h-3v11h3M10 5.5L12.8 8 10 10.5M12.8 8H6.5' }]],
     sun: [['circle', { cx: 8, cy: 8, r: 2.8 }], ['path', { d: 'M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1' }]],
     moon: [['path', { d: 'M13.4 9.6A5.6 5.6 0 0 1 6.4 2.6a5.6 5.6 0 1 0 7 7Z' }]],
-    sliders: [['path', { d: 'M2.5 4.5h3M10.5 4.5h3M2.5 8h7M13.5 8h0M2.5 11.5h1.5M8.5 11.5h5' }], ['circle', { cx: 8, cy: 4.5, r: 1.8 }], ['circle', { cx: 11.5, cy: 8, r: 1.8 }], ['circle', { cx: 6, cy: 11.5, r: 1.8 }]]
+    sliders: [['path', { d: 'M2.5 4.5h3M10.5 4.5h3M2.5 8h7M13.5 8h0M2.5 11.5h1.5M8.5 11.5h5' }], ['circle', { cx: 8, cy: 4.5, r: 1.8 }], ['circle', { cx: 11.5, cy: 8, r: 1.8 }], ['circle', { cx: 6, cy: 11.5, r: 1.8 }]],
+    home: [['path', { d: 'M2.5 7.5L8 2.5l5.5 5' }], ['path', { d: 'M4 6.5V13.5h8V6.5' }], ['path', { d: 'M6.8 13.5V9.8h2.4v3.7' }]],
+    target: [['circle', { cx: 8, cy: 8, r: 6 }], ['circle', { cx: 8, cy: 8, r: 3.2 }], ['circle', { cx: 8, cy: 8, r: 0.7 }]],
+    'bar-chart': [['path', { d: 'M3.5 13.5V9.5M8 13.5V4.5M12.5 13.5V7' }], ['path', { d: 'M2 13.5h12' }]],
+    trophy: [['path', { d: 'M5 2.5h6v4a3 3 0 0 1-6 0v-4z' }], ['path', { d: 'M5 3.8H3.2a1.4 1.4 0 0 0 0 2.8H5M11 3.8h1.8a1.4 1.4 0 0 1 0 2.8H11' }], ['path', { d: 'M8 9.5v4M5.5 13.5h5' }]],
+    medal: [['path', { d: 'M5.2 2.2l1.6 4.6M10.8 2.2L9.2 6.8M4.5 2.2h7' }], ['circle', { cx: 8, cy: 10.2, r: 3.6 }]],
+    'heart-pulse': [['path', { d: 'M13.8 5.5a3.2 3.2 0 0 0-5.8-1.8 3.2 3.2 0 0 0-5.8 1.8c0 3.2 5.8 7.8 5.8 7.8s5.8-4.6 5.8-7.8z' }], ['path', { d: 'M4.8 7.6h1.5l1-1.9 1.4 3.4 1-1.5h1.5' }]],
+    lightbulb: [['path', { d: 'M6 11h4M6.5 13.5h3' }], ['path', { d: 'M5.5 9.8C4.3 8.8 3.8 7.6 3.8 6.4a4.2 4.2 0 1 1 8.4 0c0 1.2-.5 2.4-1.7 3.4-.4.3-.5.8-.5 1.2H6c0-.4-.1-.9-.5-1.2z' }]],
+    'shield-check': [['path', { d: 'M8 2.2l5.2 2v3.6c0 3.1-2.2 5.2-5.2 6-3-.8-5.2-2.9-5.2-6V4.2z' }], ['path', { d: 'M5.6 8l1.6 1.6 3.2-3.2' }]],
+    'graduation-cap': [['path', { d: 'M1.8 6.4L8 3.4l6.2 3L8 9.4z' }], ['path', { d: 'M4.5 7.8v3.2c0 1 1.6 1.8 3.5 1.8s3.5-.8 3.5-1.8V7.8' }], ['path', { d: 'M14.2 6.4v4' }]],
+    'calendar-check': [['rect', { x: 2.5, y: 3.5, width: 11, height: 10, rx: 1.8 }], ['path', { d: 'M5.5 2v2.5M10.5 2v2.5M2.5 6.8h11' }], ['path', { d: 'M5.8 10l1.5 1.5 3-3' }]],
+    flag: [['path', { d: 'M3.5 14V2.5' }], ['path', { d: 'M3.5 3h9.5l-1.8 3 1.8 3H3.5' }]],
+    bell: [['path', { d: 'M12.2 10.5H3.8c.7-.8 1.2-1.8 1.2-3.5a3 3 0 0 1 6 0c0 1.7.5 2.7 1.2 3.5z' }], ['path', { d: 'M6.5 12.8a1.7 1.7 0 0 0 3 0' }], ['path', { d: 'M8 2.5V4' }]],
+    user: [['circle', { cx: 8, cy: 5.2, r: 2.6 }], ['path', { d: 'M3.2 13.5c0-2.5 2.1-4.3 4.8-4.3s4.8 1.8 4.8 4.3' }]],
+    file: [['path', { d: 'M4 2.2h5.2L12.5 5.5v8.3H4z' }], ['path', { d: 'M9 2.2v3.5h3.5' }]],
+    lock: [['rect', { x: 3.2, y: 7.2, width: 9.6, height: 6.3, rx: 1.5 }], ['path', { d: 'M5.4 7.2V5.2a2.6 2.6 0 0 1 5.2 0v2' }]],
+    'trending-up': [['path', { d: 'M2.2 11.8l4-4 2.6 2.6 5-5.6' }], ['path', { d: 'M10.2 4.8h3.6v3.6' }]],
+    'hand-helping': [['path', { d: 'M2.2 10.4h2l2.5 2.2c.5.5 1.2.6 1.9.4l4.7-1.6a1.1 1.1 0 0 0-.7-2.1l-3.1.8' }], ['path', { d: 'M4.2 10.4l1.5-1.5c.4-.4 1-.6 1.6-.4l2.1.5a1.1 1.1 0 0 1-.5 2.1l-2-.4' }], ['path', { d: 'M9.5 2.8v2.8M8.1 4.2h2.8' }]]
   };
 
   function Icon(props) {
@@ -692,9 +710,75 @@
         props.children));
   }
 
+  /* ---------- ProgressBar */
+  function ProgressBar(props) {
+    var rawMax = Number(props.max);
+    var max = rawMax > 0 ? rawMax : 100;
+    var rawVal = Number(props.value);
+    var value = isNaN(rawVal) ? 0 : Math.min(Math.max(rawVal, 0), max);
+    var pct = (value / max) * 100;
+    var valueText = props.valueText != null ? props.valueText : (Math.round(pct) + '%');
+    var size = props.size === 'sm' ? 'sm' : 'md';
+    var uid = React.useId().replace(/:/g, '');
+    var labelId = 'uc-pb-' + uid;
+    return h('div', { className: cx('uc-progress', size === 'sm' && 'uc-progress--sm', props.className) },
+      h('div', { className: 'uc-progress__head' },
+        h('span', { id: labelId, className: 'uc-progress__label' }, props.label),
+        h('span', { className: 'uc-progress__value' }, valueText)),
+      h('div', {
+        className: 'uc-progress__track', role: 'progressbar',
+        'aria-labelledby': labelId, 'aria-valuemin': 0, 'aria-valuemax': max, 'aria-valuenow': value, 'aria-valuetext': valueText
+      },
+        h('div', { className: 'uc-progress__fill', style: { width: pct + '%' } })));
+  }
+
+  /* ---------- Toast */
+  var TOAST_KIND_LABEL = {
+    success: 'Sucesso',
+    danger: 'Erro',
+    warning: 'Atenção',
+    info: 'Informação'
+  };
+
+  function Toast(props) {
+    var kind = TOAST_KIND_LABEL[props.kind] ? props.kind : 'info';
+    var duration = props.duration == null ? 4000 : props.duration;
+    var mountedState = React.useState(false);
+    var mounted = mountedState[0];
+    var latestClose = React.useRef(props.onClose);
+    latestClose.current = props.onClose;
+
+    React.useEffect(function () { mountedState[1](true); }, []);
+    React.useEffect(function () {
+      if (!props.open || !(duration > 0)) return undefined;
+      var timer = setTimeout(function () { if (latestClose.current) latestClose.current(); }, duration);
+      return function () { clearTimeout(timer); };
+    }, [props.open, duration, props.kind, props.title, props.children]);
+
+    if (!props.open || !mounted || typeof document === 'undefined' || !document.body) return null;
+
+    var node = h('div', {
+      className: cx('uc-toast', 'uc-toast--' + kind, props.className),
+      role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true'
+    },
+      h(Icon, { name: kind, size: 16, className: 'uc-toast__icon' }),
+      h('div', { className: 'uc-toast__content' },
+        h('p', { className: 'uc-toast__kind' }, TOAST_KIND_LABEL[kind]),
+        props.title ? h('p', { className: 'uc-toast__title' }, props.title) : null,
+        props.children ? h('div', { className: 'uc-toast__body' }, props.children) : null),
+      h('button', {
+        type: 'button', className: 'uc-toast__close',
+        onClick: props.onClose, 'aria-label': props.closeLabel || 'Fechar aviso'
+      }, h(Icon, { name: 'close', size: 16 })));
+
+    return ReactDOM && typeof ReactDOM.createPortal === 'function'
+      ? ReactDOM.createPortal(node, document.body)
+      : node;
+  }
+
   window.UniCIVE = {
     Button: Button, TextField: TextField, Select: Select, Checkbox: Checkbox, Badge: Badge, Card: Card,
     Alert: Alert, DataTable: DataTable, Tabs: Tabs, AppHeader: AppHeader, Sidebar: Sidebar, Topbar: Topbar, Avatar: Avatar, SectionHeader: SectionHeader, Chip: Chip, Modal: Modal,
-    CommandPalette: CommandPalette, SearchTrigger: SearchTrigger, Hero: Hero, Icon: Icon, iconNames: Object.keys(ICONS)
+    CommandPalette: CommandPalette, SearchTrigger: SearchTrigger, Hero: Hero, ProgressBar: ProgressBar, Toast: Toast, Icon: Icon, iconNames: Object.keys(ICONS)
   };
 })();
